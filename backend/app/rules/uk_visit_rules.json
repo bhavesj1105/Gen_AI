@@ -1,0 +1,38 @@
+{
+  "visa_type": "uk_visit",
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "uk_visit_001",
+      "name": "Valid Passport",
+      "description": "Passport must be valid for at least 6 months",
+      "condition": {
+        "field": "passport_expiry",
+        "operator": "greater_than",
+        "value": "6_months_from_now"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "uk_visit_002",
+      "name": "Financial Proof",
+      "description": "Applicant must show proof of sufficient funds",
+      "condition": {
+        "field": "bank_statements",
+        "operator": "exists"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "uk_visit_003",
+      "name": "Travel History",
+      "description": "Previous travel history enhances application",
+      "condition": {
+        "field": "previous_visas",
+        "operator": "count_greater_than",
+        "value": 0
+      },
+      "severity": "medium"
+    }
+  ]
+}

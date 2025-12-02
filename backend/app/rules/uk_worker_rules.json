@@ -1,0 +1,37 @@
+{
+  "visa_type": "uk_worker",
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "uk_worker_001",
+      "name": "Job Offer",
+      "description": "Valid job offer from UK employer with sponsor license",
+      "condition": {
+        "field": "job_offer",
+        "operator": "exists"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "uk_worker_002",
+      "name": "Salary Requirement",
+      "description": "Job must meet minimum salary threshold",
+      "condition": {
+        "field": "salary",
+        "operator": "greater_than_or_equal",
+        "value": 26200
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "uk_worker_003",
+      "name": "Certificate of Sponsorship",
+      "description": "Valid CoS from licensed sponsor required",
+      "condition": {
+        "field": "cos_number",
+        "operator": "exists"
+      },
+      "severity": "critical"
+    }
+  ]
+}

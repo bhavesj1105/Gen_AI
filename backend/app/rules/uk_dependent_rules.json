@@ -1,0 +1,36 @@
+{
+  "visa_type": "uk_dependent",
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "uk_dependent_001",
+      "name": "Main Applicant Visa",
+      "description": "Main applicant must have valid UK visa",
+      "condition": {
+        "field": "main_applicant_visa",
+        "operator": "valid"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "uk_dependent_002",
+      "name": "Relationship Proof",
+      "description": "Marriage certificate or birth certificate required",
+      "condition": {
+        "field": "relationship_proof",
+        "operator": "exists"
+      },
+      "severity": "critical"
+    },
+    {
+      "id": "uk_dependent_003",
+      "name": "Financial Requirement",
+      "description": "Sponsor must show additional funds for dependent",
+      "condition": {
+        "field": "sponsor_funds",
+        "operator": "sufficient_for_dependents"
+      },
+      "severity": "critical"
+    }
+  ]
+}

@@ -1,37 +1,55 @@
-version: '3.8'
+version: '3.9'
 
 services:
-  backend:
+  api:
     build: ../backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     ports:
       - "8000:8000"
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/visaguard
-      - REDIS_URL=redis://redis:6379
+      - REDIS_URL=redis://redis:6379/0
+      - S3_ENDPOINT=http://minio:9000
+      - S3_ACCESS_KEY=minio
+      - S3_SECRET_KEY=minio123
+      - S3_BUCKET=visaguard-dev
     depends_on:
       - db
       - redis
+      - minio
 
-  frontend:
-    build: ../frontend
-    ports:
-      - "3000:3000"
+  worker:
+    build: ../backend
+    command: celery -A app.tasks.celery_app worker --loglevel=info -Q default
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/visaguard
+      - REDIS_URL=redis://redis:6379/0
+      - S3_ENDPOINT=http://minio:9000
+      - S3_ACCESS_KEY=minio
+      - S3_SECRET_KEY=minio123
+      - S3_BUCKET=visaguard-dev
     depends_on:
-      - backend
+      - redis
+      - api
 
   db:
-    image: postgres:15
+    image: postgres:14
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=visaguard
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: visaguard
+    ports:
+      - "5433:5432"
 
   redis:
-    image: redis:7-alpine
+    image: redis:latest
     ports:
       - "6379:6379"
 
-volumes:
-  postgres_data:
+  minio:
+    image: minio/minio
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio123
+    ports:
+      - "9000:9000"
