@@ -1,13 +1,44 @@
+# Core Framework
 fastapi
 uvicorn[standard]
 pydantic
 pydantic-settings
 python-dotenv
+
+# Task Queue
 celery
 redis
+
+# Storage
 boto3
+
+# Database
 sqlalchemy
 psycopg2-binary
+
+# Authentication
 python-jose[cryptography]
 passlib[bcrypt]
+
+# AI/ML Components
+# Document Processing
+PyMuPDF  # fitz for PDF parsing
+pdfplumber
+paddleocr
+paddlepaddle
+Pillow
+
+# ML & Feature Engineering
+scikit-learn
+numpy
+pandas
+xgboost
+joblib
+
+# NLP & Embeddings
+sentence-transformers
+chromadb
+
+# Testing
 pytest
+httpx
